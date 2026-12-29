@@ -76,7 +76,7 @@
     border-radius: 0;
     outline: none;
   }
-  .ctrl input[type="text"] { width: 110px; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; }
+  .ctrl input[type="text"] { width: 136px; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; }
   .ctrl select option { background: #121316; color: var(--ink); }
   .tbtn {
     appearance: none;
@@ -184,7 +184,7 @@
     position: fixed;
     top: 44px; right: 0; bottom: 0;
     width: 240px;
-    background: rgba(10, 11, 13, 0.92);
+    background: #0b0c0e;
     border-left: 1px solid var(--line);
     padding: 20px 18px;
     z-index: 25;
@@ -195,6 +195,8 @@
     gap: 14px;
   }
   .optics-drawer.open { transform: translateX(0); }
+  body.drawer-open .overlay-reticle, body.drawer-open .overlay-legend { opacity: 0; }
+  .overlay-reticle, .overlay-legend { transition: opacity 0.15s ease; }
   .dr-title {
     font-size: 11px;
     color: var(--muted);
@@ -392,10 +394,12 @@
   $("opticsBtn").onclick = () => {
     const open = $("opticsDrawer").classList.toggle("open");
     $("opticsBtn").classList.toggle("active", open);
+    document.body.classList.toggle("drawer-open", open);
   };
   $("closeOpticsBtn").onclick = () => {
     $("opticsDrawer").classList.remove("open");
     $("opticsBtn").classList.remove("active");
+    document.body.classList.remove("drawer-open");
   };
   $("toggleRunBtn").onclick = () => {
     state.running = !state.running;
