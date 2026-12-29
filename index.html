@@ -31,8 +31,8 @@
   #glCanvas {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     display: block;
     background: #000000;
     cursor: grab;
@@ -572,7 +572,7 @@
   }
 
   // Smoked-glass monochrome WebGL 3D neural network engine
-  const gl = glCanvas.getContext("webgl", { antialias: true, alpha: true, preserveDrawingBuffer: true });
+  const gl = glCanvas.getContext("webgl", { antialias: true, alpha: false, preserveDrawingBuffer: true });
   const mkShader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
   const mkProg = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, mkShader(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mkShader(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return p; };
   const mat4Persp = (fov, asp, n, f) => { const k = 1/Math.tan(fov/2), nf = 1/(n-f); return new Float32Array([k/asp,0,0,0, 0,k,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]); };
@@ -680,7 +680,7 @@
     const rw = Math.round(glCanvas.clientWidth*dpr), rh = Math.round(glCanvas.clientHeight*dpr);
     if (glCanvas.width!==rw || glCanvas.height!==rh) { glCanvas.width=rw; glCanvas.height=rh; }
     gl.viewport(0, 0, glCanvas.width, glCanvas.height);
-    gl.clearColor(0, 0, 0, 0);
+    gl.clearColor(0, 0, 0, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
